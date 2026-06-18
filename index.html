@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do List Life Dashboard</title>
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="dashboard-container">
+    
+    <!-- Header Section -->
+    <header class="dashboard-header glass-card">
+      <div class="header-left">
+        <div class="greeting-text">
+          <span id="greeting-word">Good Day</span>, 
+          <span id="user-name" class="editable-name" contenteditable="true" spellcheck="false" title="Click to edit your name">Student</span>
+        </div>
+        <div class="date-display" id="date">Thursday, June 18, 2026</div>
+      </div>
+      
+      <div class="header-right">
+        <div class="clock-display" id="clock">00:00:00</div>
+        <!-- Light / Dark Mode Toggle Button -->
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle light/dark mode" title="Switch Theme">
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <!-- Moon Icon (shown in light mode) -->
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Dashboard Grid -->
+    <main class="dashboard-grid">
+      
+      <!-- Left Column: Focus Timer & Quick Links -->
+      <div class="grid-column">
+        
+        <!-- Focus Timer Card -->
+        <section class="glass-card" aria-labelledby="timer-heading">
+          <h2 class="card-title" id="timer-heading">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            Focus Timer
+          </h2>
+          <div class="timer-container">
+            <div class="timer-circle-wrapper">
+              <svg class="timer-svg" viewBox="0 0 200 200">
+                <circle class="timer-bg-circle" cx="100" cy="100" r="90"></circle>
+                <circle class="timer-progress-circle" id="timer-progress" cx="100" cy="100" r="90"></circle>
+              </svg>
+              <div class="timer-time" id="timer-time">25:00</div>
+            </div>
+            
+            <div class="timer-controls">
+              <button id="timer-start" class="btn btn-primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+                Start
+              </button>
+              <button id="timer-stop" class="btn btn-secondary" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="6" y="4" width="4" height="16"></rect>
+                  <rect x="14" y="4" width="4" height="16"></rect>
+                </svg>
+                Pause
+              </button>
+              <button id="timer-reset" class="btn btn-danger">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M23 4v6h-6"></path>
+                  <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                </svg>
+                Reset
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Quick Links Card -->
+        <section class="glass-card" aria-labelledby="links-heading">
+          <h2 class="card-title" id="links-heading">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+            </svg>
+            Quick Links
+          </h2>
+          <div class="quick-links-container">
+            <!-- Grid list of user-added quick links -->
+            <div class="links-grid" id="quick-links-grid">
+              <!-- Links dynamically inserted by JS -->
+            </div>
+            
+            <!-- Add Link Form -->
+            <form id="add-link-form" class="add-link-form" autocomplete="off">
+              <div class="input-group">
+                <label for="link-name" class="input-label">Name</label>
+                <input type="text" id="link-name" class="text-input" placeholder="Google" required>
+              </div>
+              <div class="input-group">
+                <label for="link-url" class="input-label">URL</label>
+                <input type="text" id="link-url" class="text-input" placeholder="google.com" required>
+              </div>
+              <button type="submit" class="btn btn-primary" title="Add Link" aria-label="Add Link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </button>
+            </form>
+          </div>
+        </section>
+        
+      </div>
+
+      <!-- Right Column: To-Do List -->
+      <div class="grid-column">
+        
+        <!-- To-Do List Card -->
+        <section class="glass-card" aria-labelledby="todo-heading">
+          <h2 class="card-title" id="todo-heading">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 11 12 14 22 4"></polyline>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+            My Tasks
+          </h2>
+          
+          <div class="todo-container">
+            <!-- Add Task Form -->
+            <form id="todo-form" class="todo-form" autocomplete="off">
+              <input type="text" id="todo-input" class="text-input" placeholder="What needs to be done today?" required>
+              <button type="submit" class="btn btn-primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                Add
+              </button>
+            </form>
+
+            <!-- Tasks List -->
+            <ul id="todo-list" class="todo-list">
+              <!-- Dynamically populated tasks -->
+            </ul>
+          </div>
+        </section>
+        
+      </div>
+      
+    </main>
+
+    <!-- Footer Attribution -->
+    <footer class="dashboard-footer">
+      <p>To-Do List Life Dashboard &copy; 2026. Made with ❤️ for the Coding Camp Assignment.</p>
+    </footer>
+
+  </div>
+
+  <!-- Dynamic Warning Toast Notifications Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Application Logic JavaScript -->
+  <script src="js/script.js"></script>
+</body>
+</html>
